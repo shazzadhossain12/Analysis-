@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FX Analysis Demo</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #101827;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+.container {
+  max-width: 440px;
+  margin: 30px auto;
+  padding: 20px;
+}
+h1 { color: #36d6a5; }
+.panel {
+  background: #1d293b;
+  padding: 20px;
+  margin: 15px 0;
+  border-radius: 12px;
+}
+.signal {
+  font-size: 32px;
+  font-weight: bold;
+  color: #ffd166;
+  margin: 15px;
+}
+button {
+  padding: 12px 25px;
+  background: #36d6a5;
+  color: #101827;
+  border: 0;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+}
+.small {
+  color: #aab7c8;
+  font-size: 13px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>FX ANALYSIS DEMO</h1>
+  <p>Educational Practice Dashboard</p>
+
+  <div class="panel">
+    <h3>Local Time</h3>
+    <p id="clock">Loading...</p>
+    <p>Market Data: Not Connected</p>
+  </div>
+
+  <div class="panel">
+    <h3>Demo Signal</h3>
+    <div class="signal" id="signal">WAIT</div>
+    <p id="message">No live market data available.</p>
+    <button onclick="refreshDemo()">Refresh Demo</button>
+  </div>
+
+  <div class="panel">
+    <h3>Connection Status</h3>
+    <p>Quotex: Not Connected</p>
+    <p class="small">
+      This is an educational demo only.
+      It does not provide real trading signals.
+    </p>
+  </div>
+</div>
+
+<script>
+function updateClock() {
+  document.getElementById("clock").textContent =
+    new Date().toLocaleString();
+}
+
+function refreshDemo() {
+  document.getElementById("signal").textContent = "WAIT";
+  document.getElementById("message").textContent =
+    "Live market data is not connected.";
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+</script>
+</body>
+</html>
